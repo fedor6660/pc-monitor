@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#111111">
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Connecting..."
+        android:textColor="#FFAA00"
+        android:textSize="18sp"
+        android:paddingBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/cpuText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CPU: --"
+        android:textColor="#FFFFFF"
+        android:textSize="32sp"
+        android:paddingBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/gpuText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="GPU: --"
+        android:textColor="#FFFFFF"
+        android:textSize="32sp"
+        android:paddingBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/ssdText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SSD: --"
+        android:textColor="#FFFFFF"
+        android:textSize="32sp"
+        android:paddingBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/ipText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="IP: --"
+        android:textColor="#AAAAAA"
+        android:textSize="14sp"/>
+
+</LinearLayout>
