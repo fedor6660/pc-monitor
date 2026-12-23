@@ -7,36 +7,35 @@
 C++ сервер на ПК читает температуры CPU (LibreHardwareMonitor), GPU (NVAPI) и SSD (SATA SMART), шлёт бинарный пакет по TCP. Android-приложение на G10 принимает его через `adb reverse` по USB и показывает на экране.
 
 ## Схема
-┌──────────────────────────────────────────────────────────┐
-│ ПК (Windows) │
-│ │
-│ ┌──────────────┐ ┌──────────────┐ ┌────────────────┐ │
-│ │ CPU (LHM) │ │ GPU (NVAPI) │ │ SSD (SMART) │ │
-│ └──────┬───────┘ └──────┬───────┘ └───────┬────────┘ │
-│ └─────────────────┼──────────────────┘ │
-│ ▼ │
-│ ┌──────────────────┐ │
-│ │ TelemetryPacket │ 44 байта, CRC16 │
-│ │ (little-endian) │ │
-│ └────────┬─────────┘ │
-│ ▼ │
-│ ┌──────────────────┐ │
-│ │ TCP server │ 127.0.0.1:8888 │
-│ └────────┬─────────┘ │
-└──────────────────────────┼──────────────────────────────┘
-│
-│ USB + adb reverse tcp:8888 tcp:8888
-▼
-┌──────────────────────────────────────────────────────────┐
-│ Nokia G10 (Android 11) │
-│ │
-│ ┌──────────────┐ ┌──────────────────┐ │
-│ │ TCP client │───▶│ MainActivity.kt │ │
-│ └──────────────┘ └────────┬─────────┘ │
-│ ▼ │
-│ CPU / GPU / SSD / IP │
-│ (TextView, kiosk-режим) │
-└──────────────────────────────────────────────────────────┘
+
+```mermaid
+flowchart LR
+    subgraph PC["ПК (Windows)"]
+        CPU["CPU<br/>LibreHardwareMonitor"]
+        GPU["GPU<br/>NVAPI"]
+        SSD["SSD<br/>SATA SMART"]
+        PKT["TelemetryPacket<br/>44 байта + CRC16"]
+        TCP["TCP-сервер<br/>127.0.0.1:8888"]
+
+        CPU --> PKT
+        GPU --> PKT
+        SSD --> PKT
+        PKT --> TCP
+    end
+
+    subgraph USB["USB-кабель"]
+        ADB["adb reverse<br/>tcp:8888 → tcp:8888"]
+    end
+
+    subgraph G10["Nokia G10 (Android 11)"]
+        CLIENT["TCP-клиент"]
+        UI["MainActivity<br/>CPU / GPU / SSD / IP"]
+        CLIENT --> UI
+    end
+
+    TCP --> ADB
+    ADB --> CLIENT
+```
 
 **Поток данных:** датчики ПК → `TelemetryPacket` (44 байта) → TCP-сервер → `adb reverse` по USB → Android-клиент → экран G10.
 
