@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="for mobile/for mobile.vcxproj" Id="b3676b01-a79c-43b6-bf59-e59e46fabeaa" />
+</Solution>
